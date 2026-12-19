@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "clip")(type "KiCad")(uri "${KIPRJMOD}/../lib/clip.pretty")(options "")(descr "Shared hair-clip footprints"))
+)

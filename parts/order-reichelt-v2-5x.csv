@@ -1,0 +1,9 @@
+Reichelt #,Quantity,Part,Used,Price each EUR incl. VAT,Line EUR
+ATTINY412-SSN,12,ATtiny412-SSN chip,1 per board + 2 spare,0.75,9.00
+LED LL 0603 WW,120,LED 0603 warm white 3000 K,"8 Capricorn + 12 Scorpio per board, 20 spare",0.1,12.00
+"SMD-0805 47,0",100,Resistor 0805 47 ohm,4 per board (100 costs less per piece),0.009,0.90
+SMD-0805 470,20,Resistor 0805 470 ohm,1 per board,0.015,0.30
+X7R-G0805 100N,20,Capacitor 0805 100 nF,1 per board,0.035,0.70
+OMR B3S-1000P,12,Omron B3S-1000P button 6x6 mm SMD,1 per board + 2 spare,0.49,5.88
+KZH 20SMD,12,Keystone 3034 CR2032 clip SMD,1 per board + 2 spare,0.65,7.80
+,,,,Total parts,36.58

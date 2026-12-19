@@ -1,0 +1,134 @@
+{
+ "D1": {
+  "star": "Acrab",
+  "anode_line": 0,
+  "cathode_line": 1,
+  "mag": 2.62,
+  "colour": "warm",
+  "xy_mm": [
+   10.5,
+   -10.92
+  ]
+ },
+ "D2": {
+  "star": "Dschubba",
+  "anode_line": 1,
+  "cathode_line": 0,
+  "mag": 2.29,
+  "colour": "warm",
+  "xy_mm": [
+   12.02,
+   -8.77
+  ]
+ },
+ "D3": {
+  "star": "Fang",
+  "anode_line": 0,
+  "cathode_line": 2,
+  "mag": 2.89,
+  "colour": "warm",
+  "xy_mm": [
+   12.38,
+   -4.86
+  ]
+ },
+ "D4": {
+  "star": "Antares",
+  "anode_line": 2,
+  "cathode_line": 0,
+  "mag": 1.06,
+  "colour": "warm",
+  "xy_mm": [
+   5.08,
+   -4.5
+  ]
+ },
+ "D5": {
+  "star": "Paikauhale",
+  "anode_line": 0,
+  "cathode_line": 3,
+  "mag": 2.82,
+  "colour": "warm",
+  "xy_mm": [
+   3.54,
+   -2.5
+  ]
+ },
+ "D6": {
+  "star": "Larawag",
+  "anode_line": 3,
+  "cathode_line": 0,
+  "mag": 2.29,
+  "colour": "warm",
+  "xy_mm": [
+   0.13,
+   4.3
+  ]
+ },
+ "D7": {
+  "star": "Xamidimura",
+  "anode_line": 1,
+  "cathode_line": 2,
+  "mag": 3.0,
+  "colour": "warm",
+  "xy_mm": [
+   -0.28,
+   8.51
+  ]
+ },
+ "D8": {
+  "star": "Zeta",
+  "anode_line": 2,
+  "cathode_line": 1,
+  "mag": 3.62,
+  "colour": "warm",
+  "xy_mm": [
+   -0.93,
+   13.34
+  ]
+ },
+ "D9": {
+  "star": "Eta",
+  "anode_line": 1,
+  "cathode_line": 3,
+  "mag": 3.33,
+  "colour": "warm",
+  "xy_mm": [
+   -5.12,
+   14.32
+  ]
+ },
+ "D10": {
+  "star": "Sargas",
+  "anode_line": 3,
+  "cathode_line": 1,
+  "mag": 1.86,
+  "colour": "warm",
+  "xy_mm": [
+   -11.13,
+   14.05
+  ]
+ },
+ "D11": {
+  "star": "Iota",
+  "anode_line": 2,
+  "cathode_line": 3,
+  "mag": 2.99,
+  "colour": "warm",
+  "xy_mm": [
+   -13.58,
+   10.84
+  ]
+ },
+ "D12": {
+  "star": "Shaula",
+  "anode_line": 3,
+  "cathode_line": 2,
+  "mag": 1.62,
+  "colour": "warm",
+  "xy_mm": [
+   -10.24,
+   7.45
+  ]
+ }
+}

@@ -1,0 +1,9 @@
+Designator,Qty per board,Description,Reichelt #,Price each (EUR),Link,Notes
+U1,1,"Microchip ATtiny412-SSN, SOIC-8",ATTINY412-SSN,0.750,https://www.reichelt.com/de/en/shop/product/8-bit_attiny_avr-risc_microcontroller_4_kb_20_mhz_soic-8-335529,
+"D1,D2,D3,D4,D5,D6,D7,D8,D9,D10,D11,D12",12,"LED 0603 warm white 3000 K, 200 mcd",LED LL 0603 WW,0.100,https://www.reichelt.com/de/en/shop/search/LED%20LL%200603%20WW,Cathode = pad nearest the silkscreen bracket
+"R1,R2,R3,R4",4,Resistor 0805 47 ohm,"SMD-0805 47,0",0.015,https://www.reichelt.com/de/en/shop/search/SMD-0805%2047%2C0,
+R5,1,Resistor 0805 470 ohm,SMD-0805 470,0.015,https://www.reichelt.com/de/en/shop/search/SMD-0805%20470,On the back next to the programming pads
+C1,1,Capacitor 0805 100 nF X7R,X7R-G0805 100N,0.035,https://www.reichelt.com/de/en/shop/search/X7R-G0805%20100N,
+SW1,1,"Omron B3S-1000P tactile button, SMD 6x6 mm",OMR B3S-1000P,0.490,https://www.reichelt.com/de/en/shop/product/push-button_smd_1_no_contact_no_-243060,
+BT1,1,"Keystone 3034 CR2032 clip, SMD",KZH 20SMD,0.650,https://www.reichelt.com/de/en/shop/product/button_cell_clip_smd-56574,"Solder last, on the back; + side of the cell faces up"
+—,1,Coin cell CR2032 3 V,any brand,—,,Not soldered
