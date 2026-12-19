@@ -1,51 +1,67 @@
-# Zodiac star hair clips
+# Capricorn star hair clip  (`capricorn-jlcpcb`)
 
-56 mm star-shaped circuit boards worn as hair clips. Warm-white LEDs are laid
-out as a zodiac constellation and twinkle softly. Each clip has an ATtiny412,
-one push button and a CR2032 coin cell, and sleeps at well under 1 µA when off.
+PCB made by JLCPCB, hand-soldered with parts from Reichelt (Germany).
 
-## Boards: one branch each
+![front](hardware/capricorn/fab/preview-front.png) ![back](hardware/capricorn/fab/preview-back.png)
 
-| Branch | Sign | Stars | PCB | Parts |
-|---|---|---|---|---|
-| [`scorpio-jlcpcb`](../../tree/scorpio-jlcpcb) | Scorpio | 12 | JLCPCB | 0603 LEDs, 0805 passives, Omron B3S-1000P button, Keystone holder (Reichelt, Germany) |
-| [`capricorn-jlcpcb`](../../tree/capricorn-jlcpcb) | Capricorn | 8 | JLCPCB | same parts as Scorpio (Reichelt) |
-| [`capricorn-robu`](../../tree/capricorn-robu) | Capricorn | 8 | any fab | 0805 parts, SHOUHAN button, MYOUNG holder (Robu / Evelta, India) |
-| [`sagittarius-robu`](../../tree/sagittarius-robu) | Sagittarius | 8 | any fab | 0805 parts (Robu / Evelta, India) |
+8 warm-white LEDs laid out as Capricorn. They are driven by an ATtiny412 and
+powered by a CR2032 coin cell. When off, the clip sleeps at well under 1 µA.
+The other boards are on their own branches; see `main`.
 
-Each branch has that board's KiCad project, Gerbers, BOM, interactive BOM,
-order list and firmware. This `main` branch holds what they share.
-
-## Button (same firmware on every board)
+## Button
 
 | Press | Does |
 |---|---|
 | Hold | brightness sweeps dim ↔ bright; let go to keep it |
 | 1 tap | next effect |
 | 2 taps | previous effect |
-| 3 taps | 2-hour auto-off on/off (the brightest star blinks 2× on, 1× off) |
+| 3 taps | 2-hour auto-off on/off (Deneb Algedi blinks 2× on, 1× off) |
 | 4 taps | off (deep sleep); any press wakes it |
 
-Effects: **Twinkle**, **Steady**, **Breathe**, **Shooting star** (runs along the
-figure) and **Heartbeat** (the brightest star beats: Antares, Deneb Algedi or
-Kaus Australis). Brightness, effect and timer are saved in EEPROM.
+The effects, in order:
+1. **Twinkle**
+2. **Steady**
+3. **Breathe**
+4. **Shooting star**: runs D1 → D8
+5. **Heartbeat**: Deneb Algedi beats
 
-## Circuit
+Brightness, effect and timer survive a battery swap.
 
-- ATtiny412 at 5 MHz internal, BOD off, so it runs down to 1.8 V.
-- LEDs charlieplexed on 4 lines: PA6, PA7, PA1, PA2, each through 47 Ω.
-- Button on PA3 to GND, using the internal pull-up.
-- UPDI on PA0: the RX pad connects directly, the TX pad through 470 Ω.
-
-## What's here
+## Files
 
 | Path | What it is |
 |---|---|
-| `tools/signs.py` | Star positions and settings for every sign |
-| `tools/build.py` | Rebuilds a board, its BOMs and its firmware (run with KiCad's Python) |
-| `tools/twinkle_template.ino` | The firmware source; `build.py` fills in each sign's star table |
-| `hardware/lib/clip.pretty/` | Custom footprints (button, coin-cell holder) |
-| `firmware/updi_bridge_esp32s3/` | Turns an ESP32-S3 board into a SerialUPDI programmer |
+| `hardware/capricorn/capricorn-clip.kicad_pro` | KiCad project (open this) |
+| `hardware/capricorn/fab/capricorn-clip-gerbers.zip` | Upload this to the PCB maker |
+| `hardware/capricorn/fab/capricorn-clip-BOM.csv` | Bill of materials |
+| `hardware/capricorn/fab/capricorn-clip-ibom.html` | Interactive BOM: open in a browser while soldering |
+| `hardware/capricorn/fab/capricorn-clip-schematic.pdf` | Schematic |
+| `hardware/capricorn/led_map.json` | Which LED is which star |
+| `firmware/capricorn_twinkle/` | Firmware (ATtiny412, megaTinyCore) |
+| `firmware/updi_bridge_esp32s3/` | Use an ESP32-S3 board as the programmer |
+
+## Parts
+
+| Ref | Part | Reichelt # |
+|---|---|---|
+| U1 | ATtiny412-SSN, SOIC-8 | ATTINY412-SSN |
+| D | Warm-white LED, 0603 | LED LL 0603 WW |
+| R1-R4 | 47 Ω, 0805 | SMD-0805 47,0 |
+| R5 | 470 Ω, 0805 (programming resistor) | SMD-0805 470 |
+| C1 | 100 nF, 0805 | CL21B104KBCNNNC |
+| SW1 | Omron B3S-1000P tactile button | OMR B3S-1000P |
+| BT1 | Keystone CR2032 SMD holder | KZH 20SMD |
+
+`parts/order-reichelt-v2-5x.csv` is the order list for 5 Scorpio + 5 Capricorn
+(Scorpio and Capricorn use exactly the same parts).
+
+PCB settings:
+- 2 layers, 1.6 mm (1.2 mm is a little lighter in hair)
+- any solder-mask colour
+- HASL or ENIG (ENIG is nicer for the coin-cell contact)
+
+LED polarity: the cathode is the pad next to the silkscreen bracket. With
+CAPRICORN readable, every cathode is on the left.
 
 ## Flashing
 
@@ -63,7 +79,7 @@ Take the coin cell out first. Then connect your programmer to the clip:
 - adapter TX to the clip's TX pad
 - adapter RX to the clip's RX pad
 
-Upload with **Sketch → Upload Using Programmer**.
+Upload `firmware/capricorn_twinkle` with **Sketch → Upload Using Programmer**.
 
-No USB-serial adapter? Any ESP32-S3 board with native USB can act as one:
-flash `firmware/updi_bridge_esp32s3` to it and use its GPIO15 (TX) and GPIO16 (RX).
+No USB-serial adapter? Flash `firmware/updi_bridge_esp32s3` to any ESP32-S3 board
+with native USB, then use its GPIO15 as TX and GPIO16 as RX.

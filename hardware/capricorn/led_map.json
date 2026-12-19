@@ -1,0 +1,90 @@
+{
+ "D1": {
+  "star": "Algedi",
+  "anode_line": 0,
+  "cathode_line": 1,
+  "mag": 3.57,
+  "colour": "warm",
+  "xy_mm": [
+   17.75,
+   -8.0
+  ]
+ },
+ "D2": {
+  "star": "Dabih",
+  "anode_line": 1,
+  "cathode_line": 0,
+  "mag": 3.05,
+  "colour": "warm",
+  "xy_mm": [
+   16.64,
+   -4.42
+  ]
+ },
+ "D3": {
+  "star": "Omega",
+  "anode_line": 2,
+  "cathode_line": 0,
+  "mag": 4.11,
+  "colour": "warm",
+  "xy_mm": [
+   5.04,
+   15.0
+  ]
+ },
+ "D4": {
+  "star": "24 Cap",
+  "anode_line": 1,
+  "cathode_line": 2,
+  "mag": 4.5,
+  "colour": "warm",
+  "xy_mm": [
+   -0.72,
+   11.94
+  ]
+ },
+ "D5": {
+  "star": "Zeta",
+  "anode_line": 2,
+  "cathode_line": 1,
+  "mag": 3.74,
+  "colour": "warm",
+  "xy_mm": [
+   -8.08,
+   7.79
+  ]
+ },
+ "D6": {
+  "star": "Deneb Algedi",
+  "anode_line": 0,
+  "cathode_line": 3,
+  "mag": 2.85,
+  "colour": "warm",
+  "xy_mm": [
+   -15.75,
+   -2.27
+  ]
+ },
+ "D7": {
+  "star": "Iota",
+  "anode_line": 3,
+  "cathode_line": 0,
+  "mag": 4.28,
+  "colour": "warm",
+  "xy_mm": [
+   -6.42,
+   -1.14
+  ]
+ },
+ "D8": {
+  "star": "Theta",
+  "anode_line": 1,
+  "cathode_line": 3,
+  "mag": 4.07,
+  "colour": "warm",
+  "xy_mm": [
+   -0.28,
+   -0.5
+  ]
+ }
+}
