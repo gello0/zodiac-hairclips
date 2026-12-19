@@ -65,14 +65,14 @@ struct Star { uint8_t a, k, weight; };   // anode line, cathode line, brightness
 const uint8_t NUM_STARS = 8;
 const uint8_t HEART     = 5;   // Deneb Algedi
 const Star STAR[NUM_STARS] = {
-  {0, 1, 229},  // D1 Algedi         mag 3.57
-  {1, 0, 248},  // D2 Dabih          mag 3.05
-  {2, 0, 209},  // D3 Omega          mag 4.11
-  {1, 2, 195},  // D4 24 Cap         mag 4.50
-  {2, 1, 223},  // D5 Zeta           mag 3.74
-  {0, 3, 255},  // D6 Deneb Algedi   mag 2.85
-  {3, 0, 203},  // D7 Iota           mag 4.28
-  {1, 3, 211},  // D8 Theta          mag 4.07
+  {1, 0, 229},  // D1 Algedi         mag 3.57
+  {0, 1, 248},  // D2 Dabih          mag 3.05
+  {0, 2, 209},  // D3 Omega          mag 4.11
+  {2, 1, 195},  // D4 24 Cap         mag 4.50
+  {1, 2, 223},  // D5 Zeta           mag 3.74
+  {3, 0, 255},  // D6 Deneb Algedi   mag 2.85
+  {0, 3, 203},  // D7 Iota           mag 4.28
+  {3, 1, 211},  // D8 Theta          mag 4.07
 };
 
 static inline void allOff()     { PORTA.DIRCLR = ALL_LINES; PORTA.OUTCLR = ALL_LINES; }

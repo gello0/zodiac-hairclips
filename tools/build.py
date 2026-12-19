@@ -152,11 +152,16 @@ def jlc(cfg, pcb, fab):
 def firmware(cfg):
     stars = cfg["stars"]
     n = len(stars)
+    # The Reichelt "LED LL 0603 WW" sits on the board the other way round to the footprint's
+    # pin 1 = cathode (found on Capricorn v2: the two unpaired LEDs stayed dark), so on 0603
+    # boards the firmware drives each LED with anode and cathode swapped.
+    flip = cfg.get("size") == "0603"
     table, weights = [], []
     for k, s in enumerate(stars):
         w = signs.weight(s, stars)
         weights.append(w)
-        table.append(f"  {{{s[4][0]}, {s[4][1]}, {w:3d}}},  // D{k + 1} {s[0]:<14s} mag {s[3]:.2f}"
+        a, c = (s[4][1], s[4][0]) if flip else s[4]
+        table.append(f"  {{{a}, {c}, {w:3d}}},  // D{k + 1} {s[0]:<14s} mag {s[3]:.2f}"
                      + (" (orange LED)" if s[5] == "orange" else ""))
     heart = weights.index(max(weights))                    # brightest star beats in Heartbeat mode
     t = open(os.path.join(HERE, "twinkle_template.ino"), encoding="utf-8").read()
