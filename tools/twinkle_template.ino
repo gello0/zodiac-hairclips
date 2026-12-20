@@ -26,6 +26,13 @@
                (Off needs 4 taps so touching the clip in your hair can't switch it off.)
     Brightness, effect and timer are saved when it goes to sleep, so they survive a battery swap.
 
+  Battery gauge: every time it wakes up (or a new cell goes in) the first 1-4 stars light for a
+  moment to show the coin cell's charge (4 = fresh, 1 = nearly empty). One star blinking 3x means
+  the cell is nearly flat and should be changed soon.
+
+  Power: between LED pulses the chip sleeps (standby) instead of waiting in a busy loop, which
+  roughly halves the current in the dimmer effects. LED timing is done by timer TCB0.
+
   Wiring (see hardware/led_map.json):
     Charlieplex lines L0..L3 = PA6, PA7, PA1, PA2 (each through 47R), {{N}} LEDs
     Button = PA3 to GND (internal pull-up)
@@ -46,8 +53,8 @@ const uint16_t SWEEP_FRAMES = 700;   // frames for one dim -> bright sweep while
 const uint32_t AUTO_OFF_FRAMES = 2UL * 60 * 60 * 300;  // ~2 hours at ~300 frames/s
 const uint8_t  NUM_MODES    = 5;
 enum { M_TWINKLE, M_STEADY, M_BREATHE, M_SHOOT, M_HEART };
-// one LED slot is ~256 us; a frame is always 12 slots (~3.3 ms, ~300 Hz, no flicker),
-// padded on boards with fewer stars, so every timing and brightness is the same on all signs
+// a frame is always 12 x 256 us (~3.3 ms, ~300 Hz, no flicker) whatever the number of stars,
+// so every timing is the same on all signs (fewer stars = longer slot per LED)
 
 // saved settings
 uint8_t level   = 150;     // power-on brightness
@@ -108,15 +115,41 @@ static void randomiseStars() {
 // same on every sign; boards with fewer stars give each LED a longer slot instead of idling.
 const uint16_t SLOT_US = 3072 / NUM_STARS;
 
+// ---------------------------------------------------------------- low-power waiting
+// Wait `us` microseconds asleep: timer TCB0 (kept running in standby) wakes the chip.
+// The port keeps driving the LED while the CPU sleeps. Very short waits are not worth
+// sleeping for and use a plain busy delay.
+volatile uint8_t tcbDone;
+ISR(TCB0_INT_vect) {
+  TCB0.INTFLAGS = TCB_CAPT_bm;
+  TCB0.CTRLA = 0;
+  tcbDone = 1;
+}
+static void waitUs(uint16_t us) {
+  if (us < 24) { delayMicroseconds(us); return; }
+  tcbDone = 0;
+  TCB0.CTRLB = TCB_CNTMODE_INT_gc;                         // periodic interrupt mode
+  TCB0.CCMP = us * (F_CPU / 1000000UL) - 40;               // ~8 us of wake-up and interrupt overhead
+  TCB0.CNT = 0;
+  TCB0.INTFLAGS = TCB_CAPT_bm;
+  TCB0.INTCTRL = TCB_CAPT_bm;
+  TCB0.CTRLA = TCB_CLKSEL_CLKDIV1_gc | TCB_RUNSTDBY_bm | TCB_ENABLE_bm;
+  SLPCTRL.CTRLA = SLPCTRL_SMODE_STDBY_gc | SLPCTRL_SEN_bm;
+  cli();
+  while (!tcbDone) { sei(); __asm__ __volatile__("sleep"); cli(); }   // sei+sleep: no lost wake-up
+  sei();
+  SLPCTRL.CTRLA = 0;
+}
+
 static void showFrame(const uint8_t b[NUM_STARS]) {
   for (uint8_t i = 0; i < NUM_STARS; i++) {
     uint16_t on = ((uint32_t)b[i] * b[i] * SLOT_US) >> 16;   // simple gamma: square it
     if (on > 3) {
       lightLed(i);
-      delayMicroseconds(on);
+      waitUs(on);
       allOff();
-    }
-    delayMicroseconds(SLOT_US - on);
+    } else on = 0;
+    waitUs(SLOT_US - on);
   }
 }
 
@@ -201,6 +234,47 @@ static void blinkHeart(uint8_t n) {
   b[HEART] = 0; for (uint8_t f = 0; f < 60; f++) showFrame(b);
 }
 
+// ---------------------------------------------------------------- battery gauge
+// Supply voltage in mV: measure the internal 1.1 V reference against VDD (no pin needed).
+static uint16_t readVccMv() {
+  VREF.CTRLA = (VREF.CTRLA & ~VREF_ADC0REFSEL_gm) | VREF_ADC0REFSEL_1V1_gc;
+  ADC0.CTRLC = ADC_SAMPCAP_bm | ADC_REFSEL_VDDREF_gc | ADC_PRESC_DIV8_gc;
+  ADC0.CTRLD = ADC_INITDLY_DLY32_gc;
+  ADC0.MUXPOS = ADC_MUXPOS_INTREF_gc;
+  ADC0.CTRLA = ADC_ENABLE_bm;
+  _delay_ms(1);                                            // let the reference settle
+  uint16_t sum = 0;
+  for (uint8_t k = 0; k < 5; k++) {
+    ADC0.COMMAND = ADC_STCONV_bm;
+    while (!(ADC0.INTFLAGS & ADC_RESRDY_bm)) {}
+    uint16_t r = ADC0.RES;                                 // reading RES clears the flag
+    if (k) sum += r;                                       // first result thrown away
+  }
+  ADC0.CTRLA = 0;                                          // ADC off again (saves power)
+  return sum ? (uint32_t)1100UL * 1023 * 4 / sum : 0;
+}
+
+// Light the first 1..4 stars for the charge: >=3.05 V 4, >=2.95 V 3, >=2.85 V 2, else 1 (blinks 3x).
+// Measured with the LEDs off; the internal reference is good to a few percent, so it's a rough guide.
+static void showBattery() {
+  allOff();
+  uint16_t mv = readVccMv();
+  uint8_t bars = mv >= 3050 ? 4 : mv >= 2950 ? 3 : mv >= 2850 ? 2 : 1;
+  uint8_t b[NUM_STARS] = {0};
+  for (uint8_t i = 0; i < bars; i++) b[i] = 170;
+  if (bars == 1) {
+    for (uint8_t k = 0; k < 3; k++) {
+      for (uint16_t f = 0; f < 60; f++) showFrame(b);
+      b[0] = 0;   for (uint16_t f = 0; f < 60; f++) showFrame(b);
+      b[0] = 170;
+    }
+  } else {
+    for (uint16_t f = 0; f < 300; f++) showFrame(b);      // ~1 s
+  }
+  b[0] = b[1] = b[2] = b[3] = 0;
+  for (uint16_t f = 0; f < 60; f++) showFrame(b);
+}
+
 // ---------------------------------------------------------------- settings
 static void loadSettings() {
   if (EEPROM.read(0) != EE_MAGIC) return;
@@ -239,6 +313,7 @@ static void sleepUntilButton() {
 static void goToSleep() {
   fade(false, 220);
   sleepUntilButton();
+  showBattery();
   randomiseStars();
   for (uint8_t i = 0; i < NUM_STARS; i++) glow[i] = 0;
   fade(true, 260);
@@ -290,6 +365,7 @@ void setup() {
   loadSettings();
   randomiseStars();
   _delay_ms(500);
+  showBattery();
   fade(true, 350);                            // ~1 s fade-in
 }
 
