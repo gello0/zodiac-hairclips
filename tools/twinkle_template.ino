@@ -37,7 +37,7 @@
 
 // ---------------------------------------------------------------- tuning (all 0..255)
 const uint8_t  LEVEL_MIN    = 18;    // dimmest the hold-sweep goes
-const uint8_t  LEVEL_MAX    = 171;   // brightest: capped well below full, soft not dazzling
+const uint8_t  LEVEL_MAX    = 255;   // brightest the hold-sweep goes (full on-time)
 const uint8_t  TWINKLE_LOW  = 102;   // a star dims to ~40% of the level at its darkest
 // timing is counted in display frames (~3.3 ms each), not millis(): no timer needed
 const uint16_t HOLD_FRAMES  = 120;   // ~400 ms: press longer than this = brightness adjust
@@ -50,10 +50,10 @@ enum { M_TWINKLE, M_STEADY, M_BREATHE, M_SHOOT, M_HEART };
 // padded on boards with fewer stars, so every timing and brightness is the same on all signs
 
 // saved settings
-uint8_t level   = 73;      // power-on brightness ("slightly dim")
+uint8_t level   = 150;     // power-on brightness
 uint8_t mode    = M_TWINKLE;
 uint8_t timerOn = 0;
-const uint8_t EE_MAGIC = 0x5C;
+const uint8_t EE_MAGIC = 0x5D;   // changed when defaults change, so old saved settings are dropped once
 
 // ---------------------------------------------------------------- pins
 const uint8_t LINE[4]   = {PIN6_bm, PIN7_bm, PIN1_bm, PIN2_bm};   // L0..L3
@@ -104,17 +104,20 @@ static void randomiseStars() {
 }
 
 // one frame: light each LED for its share of a 256 us slot (b is perceptual 0..255)
+// Every frame lasts 12 x 256 us whatever the number of stars, so tap and effect timing is the
+// same on every sign; boards with fewer stars give each LED a longer slot instead of idling.
+const uint16_t SLOT_US = 3072 / NUM_STARS;
+
 static void showFrame(const uint8_t b[NUM_STARS]) {
   for (uint8_t i = 0; i < NUM_STARS; i++) {
-    uint16_t on = ((uint16_t)b[i] * b[i]) >> 8;     // simple gamma: square it
+    uint16_t on = ((uint32_t)b[i] * b[i] * SLOT_US) >> 16;   // simple gamma: square it
     if (on > 3) {
       lightLed(i);
       delayMicroseconds(on);
       allOff();
     }
-    delayMicroseconds(256 - on);
+    delayMicroseconds(SLOT_US - on);
   }
-  for (uint8_t i = NUM_STARS; i < 12; i++) delayMicroseconds(256);   // pad to 12 slots
 }
 
 // triangle wave 0..255..0 over `period` frames
