@@ -59,11 +59,20 @@ its side so the layers run round the bend, 100% infill, no supports. Glue its
 two feet to the side arms just above the battery holder's tabs with 2-part
 epoxy; the bar bridges over the holder, so the cell can still be changed.
 
-**Case** (74 × 57.6 × 22 mm closed): print `clip-case.stl` (the tray) plus the
+**Case** (74 × 80 × 22 mm closed): print `clip-case.stl` (the tray) plus the
 lid for the sign, `clip-case-lid-scorpio.stl`, `-capricorn` or `-sagittarius`.
 The lid has the constellation and name engraved and snaps on with a click.
 Print the lid top-face-down and the tray pockets-up, no supports. The clip
-lies face up in the star pocket with its hair slide underneath.
+lies face up in the star pocket with its hair slide underneath, and two spare
+CR2032 cells sit in the round pockets below it. Each pocket has a bevelled rim
+and a notch that goes 1.5 mm below the cell, so a fingertip slides under the
+edge and flips it out.
+
+Made for a 0.4 mm nozzle at 0.2 mm layers: walls are 1.8 mm or more, the
+snap ridge and groove leave 0.15 mm of clearance, outside edges are 45°
+chamfers instead of rounds so nothing overhangs, and the engraving is 0.8 mm
+deep with lines at least 0.8 mm wide so it survives the first layers on the
+bed.
 
 ![Closed cases for all three signs](hardware/clip-case/case-closed-all.png)
 
