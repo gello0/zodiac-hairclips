@@ -46,6 +46,26 @@ Kaus Australis). Brightness, effect and timer are saved in EEPROM.
 | `tools/twinkle_template.ino` | The firmware source; `build.py` fills in each sign's star table |
 | `hardware/lib/clip.pretty/` | Custom footprints (button, coin-cell holder) |
 | `firmware/updi_bridge_esp32s3/` | Turns an ESP32-S3 board into a SerialUPDI programmer |
+| `hardware/hair-slide/` | 3D-printed hair slide that glues to the back of a clip |
+| `hardware/clip-case/` | 3D-printed gift case for one clip, with a lid per sign |
+
+## 3D-printed parts
+
+All three boards share one outline, so these parts fit every clip. Each part
+comes as STL (for printing), STEP (for CAD) and `.sc` (the SolidCraft source).
+
+**Hair slide** (`hair-slide.stl`, 56.5 × 7 × 11.8 mm): print in PETG, lying on
+its side so the layers run round the bend, 100% infill, no supports. Glue its
+two feet to the side arms just above the battery holder's tabs with 2-part
+epoxy; the bar bridges over the holder, so the cell can still be changed.
+
+**Case** (74 × 57.6 × 22 mm closed): print `clip-case.stl` (the tray) plus the
+lid for the sign, `clip-case-lid-scorpio.stl`, `-capricorn` or `-sagittarius`.
+The lid has the constellation and name engraved and snaps on with a click.
+Print the lid top-face-down and the tray pockets-up, no supports. The clip
+lies face up in the star pocket with its hair slide underneath.
+
+![Closed cases for all three signs](hardware/clip-case/case-closed-all.png)
 
 ## Flashing
 
