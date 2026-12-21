@@ -68,6 +68,11 @@ CR2032 cells sit in the round pockets below it. Each pocket has a bevelled rim
 and a notch that goes 1.5 mm below the cell, so a fingertip slides under the
 edge and flips it out.
 
+The star pocket has small notches beside the button and the lid has 0.6 mm
+recesses above it, so the tallest button (Omron B3S-1000P, 4.3 mm, on the
+v2 boards) still has about 0.9 mm of room with the lid shut. The slot for the
+hair slide leaves 1.5 mm each side and 4.5 mm at the ends for your fingers.
+
 Made for a 0.4 mm nozzle at 0.2 mm layers: walls are 1.8 mm or more, the
 snap ridge and groove leave 0.15 mm of clearance, outside edges are 45°
 chamfers instead of rounds so nothing overhangs, and the engraving is 0.8 mm
